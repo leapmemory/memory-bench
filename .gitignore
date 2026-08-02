@@ -9,3 +9,4 @@ __pycache__/
 .vscode/
 bench.cast
 .bench_keep
+locomo/data/
