@@ -137,7 +137,7 @@ and will be published under this repository when run.
 
 ```bash
    git clone https://github.com/leapmemory/memory-bench
-   cd memory-bench
+   cd memory-bench/token-bench
    pip install -r requirements.txt
    cp .env.example .env    # add your LeapMemory key and a model provider key
 ```
