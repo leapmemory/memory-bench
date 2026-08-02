@@ -5,7 +5,7 @@ results.jsonl
 __pycache__/
 .venv/
 .bench_tenant
-probes/real_10.yaml
+**/probes/real_10.yaml
 .vscode/
 bench.cast
 .bench_keep

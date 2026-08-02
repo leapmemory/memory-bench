@@ -168,6 +168,15 @@ def wait_indexed(tenant):
 
 
 TENANT_FILE = ".bench_tenant"
+KEEP_FILE = ".bench_keep"
+
+
+def kept_tenants():
+    """Tenant names protected from auto-delete, one per line in .bench_keep."""
+    if not os.path.exists(KEEP_FILE):
+        return set()
+    with open(KEEP_FILE) as f:
+        return {line.strip() for line in f if line.strip()}
 
 
 def fresh_tenant():
@@ -178,6 +187,11 @@ def fresh_tenant():
     if os.path.exists(TENANT_FILE):
         with open(TENANT_FILE) as f:
             old = f.read().strip()
+        if old in kept_tenants():
+            sys.exit(
+                f"tenant '{old}' is in {KEEP_FILE} and will not be auto-deleted. "
+                f"Point {TENANT_FILE} at another tenant or remove '{old}' from {KEEP_FILE}."
+            )
         if old:
             requests.delete(
                 f"{env('LM_API_URL')}/v1/tenants/{old}?hard=true",
