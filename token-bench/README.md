@@ -90,7 +90,7 @@ present.
 reduction = 1 - (recall context tokens / pasted history tokens), computed
 only over probes both conditions answered correctly, reported as the median.
 
-## System under test
+## System under test (July 2026 runs)
 
 So results can be interpreted, not just trusted. LeapMemory ingestion runs
 LLM extraction (Claude Sonnet 4.6) over every chunk, building a knowledge
@@ -118,10 +118,22 @@ flowchart LR
 Embeddings are Qwen3-Embedding-0.6B. No settings were tuned per probe; the
 same production configuration serves every query.
 
+## Since these runs
+
+- **Embeddings** are now Qwen3-Embedding-4B.
+- **Dates on facts.** Every recalled fact carries `stated_at`, the time it
+  was said.
+- **Knowledge updates.** When a fact changes, LeapMemory keeps both
+  statements with their dates and closes the older one when a later value
+  replaces it or the person corrects it. Closed facts stay readable as
+  superseded ([docs](https://leapmemory.com/docs/api)). token-bench probes
+  one superseded fact; a dedicated update benchmark is not in this repo yet.
+
+The results above have not been re-run on this version.
+
 ## What this does not test
 
-Reasoning and synthesis across memories, contradiction resolution beyond one
-superseded fact, temporal reasoning, multi-hop recall, retrieval precision
+Reasoning and synthesis across memories, temporal reasoning, multi-hop recall, retrieval precision
 under thousands of stored memories, and behavior across months of real
 usage. Standardized long-memory evaluations (LongMemEval-class) are planned
 and will be published under this repository when run.
